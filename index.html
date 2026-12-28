@@ -14,7 +14,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="inter-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="sky.webp" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=downloads">
   <script defer src="site.js"></script>
 </head>
 <body>
@@ -23,6 +23,8 @@
   <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5c2.6 2 5.2 2.7 8 3.2v6.2c0 4.5-3.5 7.6-8 9.6-4.5-2-8-5.1-8-9.6V5.7c2.8-.5 5.4-1.2 8-3.2Z"/><path d="m8.6 11.6 2.2 2.2 4.6-4.7"/></symbol>
   <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
   <symbol id="window" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M8 21h8m-4-3v3"/></symbol>
   <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
   <symbol id="movie" viewBox="0 0 24 24"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="m16.5 9.5 5-3v11l-5-3Z"/><circle cx="7" cy="9.5" r="1" fill="currentColor" stroke="none"/></symbol>
@@ -37,7 +39,7 @@
   <div class="wrap bar">
     <a class="brand" href="#overview" aria-label="Complex Client home"><img src="brand.png" width="1140" height="320" alt="Complex Client"></a>
     <nav id="nav" aria-label="Main navigation">
-      <a href="#overview" aria-current="location">Overview</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a>
+      <a href="#overview" aria-current="location">Overview</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#downloads">Downloads</a><a href="#faq">FAQ</a>
     </nav>
     <div class="actions">
       <a class="privacy" href="privacy.html"><svg aria-hidden="true"><use href="#shield"/></svg>Privacy</a>
@@ -53,7 +55,7 @@
         <h1 id="name">Complex <span>Client</span></h1>
         <p>An independent Windows launcher for Minecraft: Java Edition. Customise your HUD, save instant replays and make chat easier to follow.</p>
         <div class="buttons">
-          <a class="button primary" href="#features">Explore features <svg aria-hidden="true"><use href="#right"/></svg></a>
+          <a class="button primary" href="#downloads"><svg aria-hidden="true"><use href="#download"/></svg>Downloads</a>
           <a class="button secondary" href="#gallery"><svg aria-hidden="true"><use href="#window"/></svg>Preview launcher</a>
         </div>
         <ul class="platforms" aria-label="Platform and versions">
@@ -127,12 +129,46 @@
       </div>
     </div>
   </section>
+  <section class="wrap block downloads" id="downloads" aria-labelledby="downloads-title">
+    <div class="eyebrow"><i></i>Downloads</div>
+    <h2 id="downloads-title">Complex Client for Windows</h2>
+    <div class="release">
+      <div class="release-info">
+        <div class="release-heading">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h9v9H0zM11 0h9v9h-9zM0 11h9v9H0zM11 11h9v9h-9z"/></svg>
+          <h3>Windows x64</h3>
+          <span>Private alpha</span>
+        </div>
+        <p>The Windows installer is available by invitation only. We’re waiting for Mojang to review our request for Minecraft sign-in access.</p>
+        <details>
+          <summary>System requirements <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <ul>
+            <li>A 64-bit Windows PC with at least 3 GiB free, plus space for recordings.</li>
+            <li>Internet access and your own Microsoft account with a Minecraft: Java Edition licence.</li>
+            <li>Java 21 and Fabric for Minecraft 1.21.11. Setup can install Java for you. You may need an official copy of Complex Toolkit 11.1.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="release-files">
+        <div class="guide-heading">
+          <span><svg aria-hidden="true"><use href="#file"/></svg></span>
+          <div><h3>Tester setup guide</h3><p>PDF · 1 page · 44 KB</p></div>
+        </div>
+        <p>Check your PC, install the private build and learn the recording shortcuts.</p>
+        <a class="button primary" href="Complex-Client-Quick-Start.pdf" download="Complex-Client-Quick-Start.pdf"><svg aria-hidden="true"><use href="#download"/></svg>Download guide (PDF)</a>
+      </div>
+    </div>
+    <div class="feedback">
+      <p>Found a problem? Include your build number and the steps to reproduce it. Hide account details in screenshots.</p>
+      <a href="mailto:complex.client@outlook.com?subject=Complex%20Client%20bug%20report&amp;body=Build%20number%0D%0A%0D%0AWhat%20I%20did%0D%0A%0D%0AWhat%20I%20expected%0D%0A%0D%0AWhat%20happened%0D%0A%0D%0APlease%20remove%20passwords%2C%20tokens%2C%20sign-in%20codes%20and%20personal%20information%20from%20this%20message%20and%20any%20screenshots.">Report a bug <svg aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+  </section>
   <section class="wrap block faq" id="faq" aria-labelledby="faq-title">
     <div><div class="eyebrow"><i></i>FAQ</div><h2 id="faq-title">Common questions</h2></div>
     <div class="questions">
       <details id="alpha" open>
         <summary>Can I download Complex Client?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
-        <p>Complex Client is in private alpha. There’s no public download yet. Minecraft service access is still being set up. This website will carry release information when the client is ready.</p>
+        <p>The launcher is currently invitation only. Visit <a href="#downloads">Downloads</a> for release status, system requirements and the tester setup guide.</p>
       </details>
       <details>
         <summary>What do I need to play?<svg aria-hidden="true"><use href="#plus"/></svg></summary>

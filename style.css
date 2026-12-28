@@ -121,7 +121,33 @@ dialog::backdrop{background:#030813e8;backdrop-filter:blur(10px)}
 dialog img{width:100%;max-height:calc(96dvh - 68px);object-fit:contain}
 .dialog-controls{margin:0;padding:12px 16px}
 body:has(dialog[open]){overflow:hidden}
-.faq{display:grid;grid-template-columns:35% 58%;justify-content:space-between;padding-top:100px}
+.downloads{padding-bottom:66px}
+.downloads h2{text-wrap:balance}
+.release{display:grid;grid-template-columns:1.28fr 1fr;align-items:start;gap:40px;margin-top:32px;padding:36px;border-radius:20px;border:1px solid #2a405a;background:radial-gradient(ellipse at 5% 0%,#152c47,transparent 65%),#0e1929}
+.release-info{padding:9px 0 0 6px}
+.release-heading,.guide-heading,.feedback,.feedback a{display:flex;align-items:center}
+.release-heading{gap:14px;flex-wrap:wrap}
+.release-heading>svg{width:24px;height:24px;fill:var(--sky);stroke:none}
+.release-heading span{font-size:12px;font-weight:700;letter-spacing:.025em;line-height:1.4;padding:4px 10px;color:#ffd9ad;background:#382c29;border:1px solid #634a37;border-radius:7px}
+.release p,.release ul{font-size:15px;line-height:1.65;color:#bfd0e4;margin-top:17px}
+.release-info>p{max-width:52ch}
+.release details{margin-top:24px;border-color:#31465e}
+.release summary{font-size:15px;padding:17px 0 5px}
+.release ul{padding-left:18px;font-size:14px}
+.release li::marker{color:var(--sky)}
+.release li+li{margin-top:8px}
+.release-files{padding:26px 28px;background:#091322;border:1px solid #263950;border-radius:14px}
+.guide-heading{gap:14px}
+.guide-heading span{display:grid;place-items:center;width:44px;height:50px;border-radius:9px;color:#91d6ff;background:#152d47;border:1px solid #245076}
+.guide-heading svg{width:24px;height:24px}
+.guide-heading h3{font-size:20px}
+.guide-heading p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.release-files .button{margin-top:20px;height:47px;font-size:14px}
+.feedback{margin-top:19px;gap:22px;justify-content:space-between;font-size:14px;color:var(--muted)}
+.feedback a{gap:6px;flex-shrink:0;color:var(--sky);font-weight:700}
+.feedback a:hover{text-decoration:underline}
+.feedback svg{width:17px}
+.faq{display:grid;grid-template-columns:35% 58%;justify-content:space-between;padding-top:75px;border-top:1px solid var(--line)}
 .questions{border-bottom:1px solid var(--line)}
 .questions summary{font-size:17px;letter-spacing:-.025em;padding:23px 0}
 .questions p{font-size:15px;padding:0 20px 23px 0}
@@ -151,6 +177,7 @@ footer{padding:36px 0;background:#060c16;border-top:1px solid var(--line)}
   nav{gap:28px}.hero{background-position:54% 50%}.hero:after{background:linear-gradient(0deg,var(--base),transparent 24%),linear-gradient(90deg,#050e20ee,#061531aa 40%,transparent 73%)}
 }
 @media(max-width:930px){
+  .release{grid-template-columns:1fr 1fr;padding:23px;gap:23px}.release-info{padding-left:0}.release-heading{gap:10px}.release-heading h3{font-size:20px}.release-files{padding:20px}
   :root{--header:68px}.brand{width:135px}nav{gap:20px}nav a{font-size:13px}.privacy{padding:0 12px;height:37px}
   .intro{width:70%}.hero{background-position:58% center}.intro p{max-width:49vw}.buttons{gap:9px}.platforms{font-size:12px}
   .card{padding:19px 15px 0}.card p{font-size:14px}.hudBox{gap:3px;font-size:11px}.messages{font-size:10px}.messages em{padding:0 2px}
@@ -158,6 +185,8 @@ footer{padding:36px 0;background:#060c16;border-top:1px solid var(--line)}
   .faq{grid-template-columns:31% 64%}.legal{align-items:flex-start;flex-direction:column;gap:8px}.block{padding-bottom:66px}
 }
 @media(max-width:760px){
+  .downloads{padding-top:47px}
+  .release{grid-template-columns:1fr;margin-top:24px;padding:18px;gap:20px}.release-info{padding:4px}.release-heading h3,.guide-heading h3{font-size:19px}.release-heading span{font-size:11px}.feedback{align-items:flex-start;flex-direction:column;gap:12px}
   :root{--header:64px}.wrap{width:89%}.brand{width:128px}.privacy,.back{height:36px;font-size:13px;border-radius:8px;padding:0 12px}.menu{display:grid;place-items:center;padding:0 9px;border:none;height:36px;background:none;color:white}.actions{gap:7px}.menu[aria-expanded=true]{background:#1b324f}
   nav{display:none;position:absolute;top:100%;left:0;transform:none;width:100%;height:auto;background:#0a1525;box-shadow:0 15px 40px #0007;border-bottom:1px solid #273952;padding:10px 5.5% 18px}
   nav.open{display:grid;gap:3px}nav a{font-size:15px;height:46px;padding-left:13px;border-radius:9px}nav a[aria-current]{background:#162e4a}nav a[aria-current]:after{display:none}
@@ -181,6 +210,7 @@ footer{padding:36px 0;background:#060c16;border-top:1px solid var(--line)}
   .hero:after{background:linear-gradient(0deg,#080e19 0%,#091326 50%,transparent 70%)}
 }
 @media(max-width:370px){
+  .release{padding:14px}.release-files{padding:16px}.release-heading{gap:8px}.release-heading h3{font-size:17px}.release-heading>svg{width:18px;height:18px}.release-heading span{padding:4px 6px}.guide-heading h3{font-size:16px}
   .choices button{padding:9px 10px;font-size:12px}.button svg{display:none}.platforms li+li:before{margin:0 1px 0 7px}.platforms{font-size:10.5px}.brand{width:112px}.messages{font-size:11px}.hudBox{font-size:12px}.menu{padding:0 5px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
