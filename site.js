@@ -1,72 +1,46 @@
 'use strict';
-const menu = document.querySelector('.menu');
-const nav = document.getElementById('nav');
-const anchors = [...nav.querySelectorAll('a')];
-const sections = anchors.map(a => document.querySelector(a.hash));
-function setMenu(open) {
-  nav.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
-}
-menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) setMenu(false);
-});
-document.addEventListener('focusin', event => {
-  if (!event.target.closest('header')) setMenu(false);
-});
-function trackSection() {
-  let index = 0;
-  sections.forEach((section, i) => {
-    if (section.getBoundingClientRect().top <= 110) index = i;
-  });
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) index = sections.length - 1;
-  anchors.forEach((a,i) => {
-    if (i === index) a.setAttribute('aria-current','location');
-    else a.removeAttribute('aria-current');
-  });
-}
-window.addEventListener('scroll', trackSection, {passive:true});
-window.addEventListener('resize', trackSection);
-trackSection();
-document.querySelector('.status').addEventListener('click', () => {
-  document.getElementById('alpha').open = true;
-});
-const slides = [
-  ['launcher.png','Play','Play screen with the sunset backdrop and in-game keyboard shortcuts'],
-  ['capture.png','Capture studio','Capture preferences with replay duration, quality and frame rate controls'],
-  ['settings.png','Settings','Desktop preferences with accent colours, backdrops and launch settings']
-];
-const modal = document.getElementById('lightbox');
-const choices = document.querySelectorAll('[data-index]');
-const opener = document.getElementById('enlarge');
-let active = 0;
-function selectSlide(n) {
-  active = (n + slides.length) % slides.length;
-  const [file,label,description] = slides[active];
-  for (const root of [opener, modal]) {
-    const img = root.querySelector('img');
-    img.src = file;
-    img.alt = description;
-  }
-  choices.forEach((button,index) => button.setAttribute('aria-pressed',String(index === active)));
-  document.getElementById('number').textContent = '0'+(active+1)+' / 03   ·   '+label;
-  document.getElementById('big-caption').textContent = label;
-}
-choices.forEach(button => button.addEventListener('click', () => selectSlide(+button.dataset.index)));
-document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => selectSlide(active + Number(button.dataset.step))));
-opener.addEventListener('click', () => {selectSlide(active);modal.showModal()});
-document.getElementById('close').addEventListener('click', () => modal.close());
-modal.addEventListener('click', e => {if(e.target === modal) modal.close()});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && nav.classList.contains('open')) {
-    setMenu(false);
-    menu.focus();
-  }
-  if (modal.open || e.target.closest('#gallery')) {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault();
-      selectSlide(active + (e.key === 'ArrowLeft' ? -1 : 1));
-      if (e.target.closest('.choices')) choices[active].focus();
+(() => {
+  const repo = 'pablotheoggoat/complex-client-updates';
+  const url = 'https://api.github.com/repos/' + repo + '/releases/latest';
+  const button = document.getElementById('get');
+  const retry = document.getElementById('retry');
+  const status = document.getElementById('status');
+  const digest = document.getElementById('digest');
+  const pending = 'The Windows installer hasn’t been published yet.';
+  async function check() {
+    retry.hidden = true;
+    status.textContent = 'Checking for the latest installer…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 7000);
+    try {
+      const result = await fetch(url, {signal: controller.signal, credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store', redirect:'error'});
+      if (result.status === 404) {
+        status.textContent = pending;
+        return;
+      }
+      if (!result.ok) throw Error();
+      const release = await result.json();
+      if (release.draft !== false || release.prerelease !== false || !/^players-[1-9][0-9]{0,14}$/.test(release.tag_name) || !Array.isArray(release.assets)) throw Error();
+      const base = 'https://github.com/' + repo + '/releases/download/' + release.tag_name + '/';
+      const asset = name => release.assets.find(a => a.name === name && a.state === 'uploaded' && a.size > 0 && a.browser_download_url === base + name);
+      const installer = asset('Install.exe');
+      if (!installer || !asset('Install.exe.sha256')) {
+        status.textContent = pending;
+        return;
+      }
+      button.href = base + 'Install.exe';
+      document.getElementById('symbol').setAttribute('d','M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3');
+      document.getElementById('action').textContent = 'Download for Windows';
+      digest.href = base + 'Install.exe.sha256';
+      digest.hidden = false;
+      status.textContent = 'Install.exe  ·  ' + (installer.size / 1048576).toFixed(1) + ' MB  ·  Windows x64';
+    } catch {
+      status.textContent = 'Couldn’t check GitHub for the installer.';
+      retry.hidden = false;
+    } finally {
+      clearTimeout(timeout);
     }
   }
-});
+  retry.addEventListener('click',check);
+  check();
+})();
